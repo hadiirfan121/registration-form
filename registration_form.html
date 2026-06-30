@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register Today</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-dark: #16202e;
+    --border-soft: rgba(255, 255, 255, 0.35);
+    --muted-text: rgba(255, 255, 255, 0.6);
+  }
+
+  body {
+    background: #0b0f17;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .register-card {
+    background: var(--bg-dark);
+    border: 1px solid var(--border-soft);
+    border-radius: 28px;
+    width: 100%;
+    max-width: 480px;
+    padding: 40px 36px 36px;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    background: none;
+    border: none;
+    color: #7c6cf0;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .close-btn:hover {
+    color: #9a8cff;
+  }
+
+  .register-title {
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 2rem;
+    margin-bottom: 4px;
+  }
+
+  .register-subtitle {
+    color: var(--muted-text);
+    font-weight: 400;
+    margin-bottom: 28px;
+  }
+
+  .form-control,
+  .form-select {
+    background-color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 0.95rem;
+    color: #1a1a1a;
+    margin-bottom: 16px;
+  }
+
+  .form-control::placeholder {
+    color: #8a8a8a;
+  }
+
+  .form-control:focus,
+  .form-select:focus {
+    box-shadow: 0 0 0 3px rgba(124, 108, 240, 0.4);
+  }
+
+  .form-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23555' d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+  }
+
+  .gender-label {
+    color: #ffffff;
+    font-weight: 500;
+    margin-right: 10px;
+  }
+
+  .gender-group {
+    display: inline-flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn-check + .btn-gender {
+    background: transparent;
+    border: 1px solid var(--border-soft);
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 6px 18px;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .btn-check:checked + .btn-gender {
+    background: #7c6cf0;
+    border-color: #7c6cf0;
+    color: #ffffff;
+  }
+
+  .gender-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+
+  .confirm-check {
+    color: #ffffff;
+    font-size: 0.95rem;
+    margin-bottom: 26px;
+  }
+
+  .confirm-check .form-check-input {
+    background-color: transparent;
+    border: 1.5px solid var(--border-soft);
+    width: 1.1em;
+    height: 1.1em;
+    margin-top: 0.2em;
+  }
+
+  .confirm-check .form-check-input:checked {
+    background-color: #7c6cf0;
+    border-color: #7c6cf0;
+  }
+
+  .confirm-check label {
+    margin-left: 4px;
+  }
+
+  .btn-register {
+    background-color: #4a5568;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 32px;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  .btn-register:hover {
+    background-color: #5a6578;
+    color: #ffffff;
+  }
+</style>
+</head>
+<body>
+
+<div class="register-card">
+  <button type="button" class="close-btn" aria-label="Close">&times;</button>
+
+  <h2 class="register-title">Register Today</h2>
+  <p class="register-subtitle">Fill in the data below.</p>
+
+  <form>
+    <input type="text" class="form-control" placeholder="Full Name" required>
+
+    <input type="email" class="form-control" placeholder="E-mail Address" required>
+
+    <select class="form-select" required>
+      <option value="" selected disabled hidden>Position</option>
+      <option value="student">Student</option>
+      <option value="faculty">Faculty</option>
+      <option value="staff">Staff</option>
+      <option value="other">Other</option>
+    </select>
+
+    <input type="password" class="form-control" placeholder="Password" required>
+
+    <div class="gender-row">
+      <span class="gender-label">Gender:</span>
+      <div class="gender-group">
+        <input type="radio" class="btn-check" name="gender" id="genderMale" autocomplete="off">
+        <label class="btn-gender" for="genderMale">Male</label>
+
+        <input type="radio" class="btn-check" name="gender" id="genderFemale" autocomplete="off">
+        <label class="btn-gender" for="genderFemale">Female</label>
+
+        <input type="radio" class="btn-check" name="gender" id="genderSecret" autocomplete="off">
+        <label class="btn-gender" for="genderSecret">Secret</label>
+      </div>
+    </div>
+
+    <div class="form-check confirm-check">
+      <input class="form-check-input" type="checkbox" id="confirmData" required>
+      <label class="form-check-label" for="confirmData">
+        I confirm that all data are correct
+      </label>
+    </div>
+
+    <button type="submit" class="btn-register">Register</button>
+  </form>
+</div>
+
+</body>
+</html>
